@@ -1,0 +1,10 @@
+<nav id="page-navbar" class="page-navbar-desktop">
+  <div><a href="{{ '/index.html' | relative_url }}" class="link header-link">Home</a></div>
+  <div><a href="{{ '/posts.html' | relative_url }}" class="link header-link">Posts</a></div>
+  <div><a href="{{ '/scratch/index.html' | relative_url }}" class="link header-link">Scratch</a></div>
+  <div>
+    <a href="javascript:void(0);" class="link header-link" onclick="toggleTheme()">
+      {% include sun-icon.html %}
+    </a>
+  </div>
+</nav>
