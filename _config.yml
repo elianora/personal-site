@@ -18,7 +18,8 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Elianora Rose's Personal Site
+title: Elianora Rose
+tagline: The personal site of Elianora Rose
 email: contact@elianorarose.com
 description: >- # this means to ignore newlines until "baseurl:"
   I am a professional software creator, card and board game enjoyer,
@@ -30,6 +31,7 @@ url: "https://www.elianorarose.com" # the base hostname & protocol for your site
 # Build settings
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
 
 # Exclude from processing.
 # The following items will not be processed, by default.
