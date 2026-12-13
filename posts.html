@@ -1,0 +1,16 @@
+---
+title: Posts
+layout: default
+---
+{% include page-title.html %}
+<section>
+  <ul>
+    {% for item in site.posts %}
+    {% if item.tags contains "post" %}
+    <li>
+      <a class="link subpage-link" href="{{ item.url }}">{{ item.title }}</a> ({{ item.date | date: '%Y-%m-%d' }})
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+</section>
