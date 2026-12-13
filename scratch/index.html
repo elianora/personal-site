@@ -1,0 +1,17 @@
+---
+title: Scratch
+layout: default
+---
+{% include page-title.html %}
+<section>
+  <ul>
+    {% for item in site.posts %}
+    {% if item.tags contains "scratch" %}
+    <li>
+      <a class="link subpage-link" href="{{ item.url }}">{{ item.title }}</a>
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+
