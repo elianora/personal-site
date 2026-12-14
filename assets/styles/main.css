@@ -273,6 +273,24 @@ ul {
   color: var(--navbar-link-color);
 }
 
+.home-page-header-container {
+  display: flex;
+}
+
+.home-page-header-container > h1 {
+  display: inline-block;
+}
+
+.home-page-header-container > img {
+  align-self: center;
+  border-radius: 100%;
+  display: inline-block;
+  height: var(--root-header-font-size);
+  margin-left: var(--page-x-padding);
+  margin-top: calc(var(--root-header-top-margin) + (var(--root-header-font-size) / 2));
+  width: var(--root-header-font-size);
+}
+
 nav > div:hover > .header-link {
   color: var(--link-color);
   background-color: var(--background-color);
