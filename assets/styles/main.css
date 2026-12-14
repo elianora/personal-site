@@ -183,6 +183,10 @@ h1 {
   margin-bottom: 0;
 }
 
+h2 {
+  margin-bottom: 0;
+}
+
 h2,
 summary {
   font-size: var(--section-header-font-size);
