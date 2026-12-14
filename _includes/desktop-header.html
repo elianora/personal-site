@@ -3,6 +3,11 @@
   <div><a href="{{ '/posts.html' | relative_url }}" class="link header-link">Posts</a></div>
   <div><a href="{{ '/scratch/index.html' | relative_url }}" class="link header-link">Scratch</a></div>
   <div>
+    <a href="{{ '/feed.xml' | absolute_url }}" id="atom-rss-button" class="link header-link">
+      {% include atom-feed.html %}
+    </a>
+  </div>
+  <div>
     <a href="javascript:void(0);" class="link header-link" onclick="toggleTheme()">
       {% include sun-icon.html %}
     </a>
