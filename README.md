@@ -12,8 +12,7 @@ For local development, the following commands are possible:
 
 - For `jekyll build` use `nix run .`
 - For `jekyll serve --watch --drafts` use `nix run . serve -- --watch --drafts`
-- For `bundle lock` use `nix run .#bundle lock`
-- For `bundix -m` use `nix run .#bundix -- -m`
+- To update the gems and nix packages, use `nix run .#bundix-update`
 
 ## Licenses
 

@@ -1,22 +1,10 @@
 with (import <nixpkgs> {});
-
 let
-  env = bundlerEnv {
-    name = "personal-site";
-    inherit ruby;
-    gemfile = ./Gemfile;
-    lockfile = ./Gemfile.lock;
-    gemset = ./gemset.nix;
-  };
-in
-stdenv.mkDerivation {
-  name = "personal-site";
-  buildInputs = [
-    env
-    ruby
-  ];
-
+  env = callPackage ./bundler-env.nix {};
+in stdenv.mkDerivation {
+  name = "personal-site-shell";
+  buildInputs = [env ruby_4_0];
   shellHook = ''
-    exec ${env}/bin/jekyll serve --watch
+    exec ${env}/bin/jekyll serve --watch --drafts
   '';
 }
