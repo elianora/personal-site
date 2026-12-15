@@ -45,13 +45,11 @@
             name = "jekyll";
             runtimeInputs = dependencies;
             text = ''
-              bundler config set path vendor
-              bundler package
               if [ $# -eq 0 ]; then
                 export JEKYLL_ENV=production
-                bundler exec jekyll build
+                exec ${env}/bin/jekyll build
               else
-                bundler exec jekyll "$@"
+                exec ${env}/bin/jekyll "$@"
               fi
             '';
           };
@@ -62,10 +60,8 @@
             src = ./.;
             buildInputs = dependencies;
             installPhase = ''
-              bundler config set path vendor
-              bundler package
               export JEKYLL_ENV=production
-              bundler exec jekyll build -d $out
+              exec ${env}/bin/jekyll build -d $out
             '';
           };
 
