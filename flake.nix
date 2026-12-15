@@ -2,115 +2,80 @@
   description = "Elianora Rose's Personal Site Flake";
   inputs = {
     # nixpkgs (https://github.com/NixOS/nixpkgs)
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-
-    # Updated ruby versions (https://github.com/bobvanderlinden/nixpkgs-ruby)
-    bob-ruby = {
-      url = "github:bobvanderlinden/nixpkgs-ruby";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Fork of bundix (https://github.com/inscapist/bundix)
-    bundix = {
-      url = "github:inscapist/bundix/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Flake utilities (https://github.com/numtide/flake-utils)
     flake-utils.url = "github:numtide/flake-utils";
-
-    # Ruby declarative builds (https://github.com/inscapist/ruby-nix)
-    ruby-nix = {
-      url = "github:inscapist/ruby-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
     {
-      bob-ruby,
-      bundix,
       flake-utils,
       nixpkgs,
-      ruby-nix,
       ...
     }:
     flake-utils.lib.eachDefaultSystem (system:
       let
-        pkgs = import nixpkgs {
-          inherit system;
-          overlays = [
-            bob-ruby.overlays.default
-          ];
-        };
-
-        bundix-cli = bundix.packages.${system}.default;
-        ruby = pkgs.ruby;
-        deps = [
+        pkgs = import nixpkgs { inherit system; };
+        dependencies = with pkgs; [
+          bundix
+          bundler
           env
-          ruby
-          bundix-cli
+          ruby_4_0
         ];
 
-        inherit
-          ((ruby-nix.lib pkgs) {
-            name = "personal-site";
-            inherit ruby;
-            gemset = ./gemset.nix;
-          }) env;
+        env = pkgs.callPackage ./bundler-env.nix {};
       in
       {
-        packages =
-          let
-            bundle-cli = pkgs.writeShellApplication {
-              name = "bundle";
-              runtimeInputs = deps;
-              text = ''
-                bundle config set path vendor
-                bundle config set --local force_ruby_platform true
-                bundle "$@"
-              '';
-            };
-
-            jekyll = pkgs.writeShellApplication {
-              name = "jekyll";
-              runtimeInputs = deps;
-              text = ''
-                bundle config set path vendor
-                bundle config set --local force_ruby_platform true
-                bundle cache
-                if [ $# -eq 0 ]; then
-                  export JEKYLL_ENV=production
-                  bundler exec jekyll build
-                else
-                  bundler exec jekyll "$@"
-                fi
-              '';
-            };
-
-            personal-site = pkgs.stdenv.mkDerivation {
-              pname = "personal-site";
-              version = "1.0.0";
-              src = ./.;
-              buildInputs = deps;
-              installPhase = ''
-                bundler exec jekyll build -d $out
-              '';
-            };
-          in
-          {
-            bundix = bundix-cli;
-            bundle = bundle-cli;
-            jekyll = jekyll;
-            personal-site = personal-site;
-            default = jekyll;
+        packages = rec {
+          bundix-update = pkgs.writeShellApplication {
+            name = "bundle";
+            runtimeInputs = dependencies;
+            text = ''
+              bundler update
+              bundler lock
+              bundler config set path vendor
+              bundler package --no-install
+              bundix -m
+              rm -rf vendor
+            '';
           };
 
+          jekyll = pkgs.writeShellApplication {
+            name = "jekyll";
+            runtimeInputs = dependencies;
+            text = ''
+              bundler config set path vendor
+              bundler package
+              if [ $# -eq 0 ]; then
+                export JEKYLL_ENV=production
+                bundler exec jekyll build
+              else
+                bundler exec jekyll "$@"
+              fi
+            '';
+          };
+
+          personal-site = pkgs.stdenv.mkDerivation {
+            pname = "personal-site";
+            version = "2026-12-15-080000";
+            src = ./.;
+            buildInputs = dependencies;
+            installPhase = ''
+              bundler config set path vendor
+              bundler package
+              export JEKYLL_ENV=production
+              bundler exec jekyll build -d $out
+            '';
+          };
+
+          default = jekyll;
+        };
+
         devShells.default = pkgs.mkShell {
-          buildInputs = deps;
+          buildInputs = dependencies;
           shellHook = ''
             bundle config set path vendor
-            bundle config set --local force_ruby_platform true
           '';
         };
       }
