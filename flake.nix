@@ -24,13 +24,7 @@
           ruby_4_0
         ];
 
-        env = pkgs.bundlerEnv {
-          name = "personal-site-env";
-          ruby = pkgs.ruby_4_0;
-          gemfile = ./Gemfile;
-          lockfile = ./Gemfile.lock;
-          gemset = ./gemset.nix;
-        };
+        env = pkgs.callPackage ./bundler-env.nix {};
       in
       {
         packages = rec {
